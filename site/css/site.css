@@ -162,6 +162,8 @@ article.section-card p {
 	gap: 2rem;
 	align-items: center;
 }
+/* with no photo, the paragraph takes the full row */
+.about-hobby > :only-child { grid-column: 1 / -1; }
 .about-ski {
 	aspect-ratio: 4 / 3;
 	border-radius: 0.75rem;
