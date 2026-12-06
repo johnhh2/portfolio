@@ -24,6 +24,7 @@ SITE = ROOT / "site"
 
 NAME = "John-Hugh Hedrick"
 NAV = [
+    ("Work", "/work/"),
     ("Projects", "/projects/"),
     ("Experience", "/experience/"),
     ("About", "/about/"),

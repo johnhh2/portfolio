@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributor Catalog Integration for 140,000+ Products — John-Hugh Hedrick</title>
+<meta name="description" content="John-Hugh Hedrick architected the distributor integration keeping 140,000+ products' prices and stock current, and set his team's standard for sync jobs.">
+<link rel="canonical" href="https://johnhugh.com/work/distributor-integration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John-Hugh Hedrick">
+<meta property="og:title" content="Distributor Catalog Integration for 140,000+ Products — John-Hugh Hedrick">
+<meta property="og:description" content="John-Hugh Hedrick architected the distributor integration keeping 140,000+ products' prices and stock current, and set his team's standard for sync jobs.">
+<meta property="og:url" content="https://johnhugh.com/work/distributor-integration/">
+<meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John-Hugh Hedrick, Principal Solutions Architect">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1117">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://johnhugh.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://johnhugh.com/work/" },
+        { "@type": "ListItem", "position": 3, "name": "Distributor Integration", "item": "https://johnhugh.com/work/distributor-integration/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Distributor Catalog Integration for 140,000+ Products",
+      "description": "A distributor catalog integration that lists 140,000+ products and keeps their prices and stock current, built on idempotent, re-runnable sync jobs.",
+      "url": "https://johnhugh.com/work/distributor-integration/",
+      "mainEntityOfPage": "https://johnhugh.com/work/distributor-integration/",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": { "@id": "https://johnhugh.com/#person" },
+      "about": { "@type": "Organization", "name": "Simplified Computers", "url": "https://www.simplifiedcomputers.com/" },
+      "keywords": "distributor integration, catalog sync, inventory sync, idempotent jobs, ERP integration, Odoo, e-commerce"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+	<!-- site-nav:start -->
+	<a class="skip-link" href="#main">Skip to content</a>
+	<header class="site">
+		<nav class="site-nav" aria-label="Main">
+			<a class="site-name" href="/">John-Hugh Hedrick</a>
+			<ul>
+				<li><a href="/work/" aria-current="true">Work</a></li>
+				<li><a href="/projects/">Projects</a></li>
+				<li><a href="/experience/">Experience</a></li>
+				<li><a href="/about/">About</a></li>
+				<li><a href="/resume.pdf">Resume</a></li>
+				<li><a class="site-contact" href="mailto:johnhugh1998@gmail.com">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+	<!-- site-nav:end -->
+	<main id="main">
+		<!-- breadcrumb:start -->
+		<nav class="breadcrumb" aria-label="Breadcrumb">
+			<ol>
+				<li><a href="/work/">Work</a></li>
+				<li><span aria-current="page">Distributor Integration</span></li>
+			</ol>
+		</nav>
+		<!-- breadcrumb:end -->
+
+		<header class="page">
+			<h1 class="page-title">Distributor Catalog Integration for 140,000+ Products</h1>
+			<p class="meta project-dates">Simplified Computers · Written <time datetime="2026-12-06">Dec 6, 2026</time></p>
+			<p class="project-summary">
+				Most of Simplified Computers' online catalog comes from distributors, not its own shelves. I set the architecture
+				for the integration that brings those products into the store and keeps them accurate, built much of it, and
+				optimized it as the catalog grew past 140,000 products.
+			</p>
+			<div class="project-tech" style="margin-top:1rem;">
+				<span class="tech-tag">Integration architecture</span>
+				<span class="tech-tag">Python</span>
+				<span class="tech-tag">Odoo</span>
+				<span class="tech-tag">PostgreSQL</span>
+			</div>
+			<div class="project-links">
+				<a href="https://www.simplifiedcomputers.com/shop" target="_blank" rel="noopener noreferrer">
+					<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+					See the catalog
+				</a>
+			</div>
+		</header>
+
+		<div class="project-subsection">
+			<h2>The Challenge</h2>
+			<p>
+				Distributors' products, prices and stock change constantly, and none of it can be maintained by hand at this
+				size. A price that's out of date costs margin, and stock that's out of date sells something that can't ship. The
+				integration had to keep the store matching its distributors every day without anyone watching it.
+			</p>
+		</div>
+
+		<div class="project-subsection">
+			<h2>Keeping 140,000+ Products Current</h2>
+			<ul>
+				<li><strong>Products listed from distributor catalogs,</strong> with their descriptions, images and specifications, placed into the store's own categories so they browse and filter like everything else.</li>
+				<li><strong>Prices and stock kept current,</strong> so the <a href="https://www.simplifiedcomputers.com/shop" target="_blank" rel="noopener noreferrer">In Stock filter</a> and the availability on each product page reflect what can actually ship.</li>
+				<li><strong>Search-ready from the start.</strong> New products flow straight into the store's search and the <a href="/work/ai-seo-pipeline/">AI SEO pipeline</a>, so they can be found as soon as they're listed.</li>
+			</ul>
+		</div>
+
+		<div class="project-subsection">
+			<h2>Built to Run Unattended</h2>
+			<ul>
+				<li><strong>Idempotent by design.</strong> Every sync job can be stopped and run again without duplicating or corrupting anything, so a failure is fixed by re-running it, not by cleaning up after it.</li>
+				<li><strong>Progress that survives interruptions.</strong> Large jobs work through the catalog in batches, so an interruption costs one batch, not the whole run.</li>
+				<li><strong>Fast at catalog scale.</strong> I optimized the slowest parts of the sync as the catalog grew, so a full pass keeps up with the distributors instead of falling behind them.</li>
+			</ul>
+		</div>
+
+		<div class="project-subsection">
+			<h2>My Role</h2>
+			<ul>
+				<li><strong>Architecture:</strong> I set the design of the integration and how its jobs behave.</li>
+				<li><strong>Build and optimization:</strong> I built much of it myself and led its performance work.</li>
+				<li><strong>The team's standard:</strong> I guided the developers on writing optimized, idempotent scheduled jobs, and that pattern now carries across the platform's other integrations.</li>
+			</ul>
+		</div>
+	</main>
+
+	<footer class="site">
+		<div class="inner">
+			<p>&copy; 2026 John-Hugh Hedrick</p>
+			<nav>
+				<a href="https://github.com/johnhh2" target="_blank" rel="noopener noreferrer">GitHub</a>
+				<a href="https://www.linkedin.com/in/john-hugh-hedrick/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			</nav>
+		</div>
+	</footer>
+<script src="/js/analytics.js"></script>
+</body>
+</html>
