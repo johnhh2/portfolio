@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-Hosted AI Discord Bot with Ollama — John-Hugh Hedrick</title>
-<meta name="description" content="How I built a self-hosted Discord bot: local LLM chat via Ollama, a casino economy, human-like chess with cheat detection, and a hardened Docker image.">
+<meta name="description" content="How I built a self-hosted Discord bot: local LLM chat, a player-driven economy with property, crime and a casino, chess, voice and game servers.">
 <link rel="canonical" href="https://johnhugh.com/projects/discord-ollama-bot/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="John-Hugh Hedrick">
 <meta property="og:title" content="Self-Hosted AI Discord Bot with Ollama — John-Hugh Hedrick">
-<meta property="og:description" content="How I built a self-hosted Discord bot: local LLM chat via Ollama, a casino economy, human-like chess with cheat detection, and a hardened Docker image.">
+<meta property="og:description" content="How I built a self-hosted Discord bot: local LLM chat, a player-driven economy with property, crime and a casino, chess, voice and game servers.">
 <meta property="og:url" content="https://johnhugh.com/projects/discord-ollama-bot/">
 <meta property="og:image" content="https://johnhugh.com/projects/discord-ollama-bot/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -52,7 +52,7 @@
     {
       "@type": "TechArticle",
       "headline": "Self-Hosted AI Discord Bot",
-      "description": "A self-hosted Discord bot with local LLM chat through Ollama, a coin economy and casino games, human-like chess, an idle RPG, and game-server notices. Python, MariaDB and Docker.",
+      "description": "A self-hosted Discord bot with local LLM chat through Ollama, a coin economy and casino games, human-like chess, voice announcements, and game-server notices. Python, MariaDB and Docker.",
       "url": "https://johnhugh.com/projects/discord-ollama-bot/",
       "mainEntityOfPage": "https://johnhugh.com/projects/discord-ollama-bot/",
       "image": "https://johnhugh.com/projects/discord-ollama-bot/img/og-image.jpg",
@@ -89,8 +89,9 @@
 			<p class="meta project-dates">Written <time datetime="2026-12-05">Dec 5, 2026</time> · Last updated <time datetime="2026-12-05">Dec 5, 2026</time></p>
 			<p class="project-summary">
 				A Discord bot for my group of friends that I've built and run since April 2026, across about 1,000 commits.
-				It chats through a local LLM, runs a coin economy with casino games, plays chess like a human,
-				and reports on our game servers. Everything runs on my own hardware, so there are no API keys or per-token costs,
+				It started as a way to chat with a local LLM and grew into a small platform: a persistent economy with a property market,
+				crime, insurance and a casino; chess against engines that play like people; voice announcements;
+				and live notices from our game servers, plus a shop inside one of them. Everything runs on my own hardware, so there are no API keys or per-token costs,
 				and the games and economy keep working even when the model is down. It's open source under the MIT license.
 			</p>
 			<div class="project-tech" style="margin-top:1rem;">
@@ -115,12 +116,14 @@
 		<div class="project-subsection">
 			<h3>What It Does</h3>
 			<ul>
-				<li><strong>AI chat.</strong> Mention the bot or use <code>!ask</code> and it answers in its own thread, streaming from a model running on Ollama on my LAN. The model is given the server's command reference, so it can answer questions about the bot itself. One request runs on the GPU at a time, and a per-user token bucket keeps any one person from hogging it.</li>
-				<li><strong>Economy and casino.</strong> Daily rewards, scratch-offs, slots with a progressive jackpot, blackjack, races, and a monthly lottery. Savings earn interest, property pays rent, and players can steal from each other (insurance pays some of it back).</li>
-				<li><strong>Games.</strong> Chess against friends or against a bot whose strength you pick by Elo, plus tic-tac-toe, Connect 4, hangman, and an idle RPG with its own map.</li>
-				<li><strong>Shop.</strong> Coins buy Discord effects: nicknames, roles, channel renames, or a message read aloud in a voice channel by my local text-to-speech server.</li>
-				<li><strong>Game servers.</strong> Up/down, player and update notices for the Minecraft, V Rising and Vintage Story servers in my <a href="/projects/homelab/">homelab</a>, plus a Minecraft shop that trades in-game items.</li>
-				<li><strong>Server admin.</strong> Four permission tiers, per-server feature switches, and button-driven <code>/settings</code>, <code>/shop</code> and <code>/admin</code> panels.</li>
+				<li><strong>AI chat.</strong> Mention the bot or use <code>!ask</code> and it answers in its own thread, streaming from a model running on Ollama on my LAN, with follow-up, summary, story and roleplay modes. Each server picks its own models from what Ollama has installed. The model is given the bot's command reference, so it can explain any command and is told never to invent one. One request runs on the GPU at a time, and a per-user token bucket keeps any one person from hogging it.</li>
+				<li><strong>A persistent economy.</strong> Balances follow a player across every server. Daily rewards with streaks, savings with compounding interest, and a market of unique property deeds that pay rent, can be upgraded, damaged, repaired, and sold to other players, with new deeds released as the economy grows. Players can steal, mug, and run co-op bank heists, insurance pays part of it back, and escrowed bounties pay out for anything the community agrees on.</li>
+				<li><strong>Casino.</strong> Slots with a progressive jackpot, blackjack, coin flips, scratch-offs, races, and a monthly lottery, plus gambling threads that rename themselves after the biggest winner.</li>
+				<li><strong>Games and progression.</strong> Chess against friends or a bot whose strength you pick by Elo, plus tic-tac-toe, Connect 4, hangman, and puzzles, each in its own thread. Levels unlock commands as players climb.</li>
+				<li><strong>Shop.</strong> Coins buy Discord effects (nicknames, roles, channel renames, text effects on another player) and permanent artifacts that change how the economy treats you.</li>
+				<li><strong>Voice.</strong> A message read aloud in a voice channel by my local text-to-speech server, or an uploaded file or YouTube link played instead.</li>
+				<li><strong>Game servers.</strong> Up/down, player, and update notices for the Minecraft, V Rising, and Vintage Story servers in my <a href="/projects/homelab/">homelab</a>. A Minecraft shop trades real in-game items by driving the server's console over SSH, with its own currency.</li>
+				<li><strong>Server admin.</strong> Four permission tiers, per-server feature switches, button-driven <code>/settings</code>, <code>/shop</code>, and <code>/admin</code> panels, an audit log, and bug reports filed from inside Discord.</li>
 			</ul>
 		</div>
 
@@ -260,7 +263,7 @@
 				<li><strong>Claim before awaiting.</strong> asyncio only switches tasks at an <code>await</code>, so a balance check followed by an await and a write lets two commands both pass. Gated commands claim their slot synchronously and roll back on failure, and race tests force a yield in the gap to prove it.</li>
 				<li><strong>One permission gate.</strong> Every command's tier and feature switch is checked in one place, and every button and dropdown forwards to the typed command, so a panel can never skip a check the command has.</li>
 				<li><strong>Forward-only migrations.</strong> The schema is 90+ numbered SQL migrations applied at boot. They're checksummed, so editing one that has already run stops the bot from starting.</li>
-				<li><strong>No currency exchange.</strong> The idle RPG's gold and the Minecraft shop's blocks never convert to coins, so neither can be farmed to inflate the main economy.</li>
+				<li><strong>Nothing can be minted.</strong> The Minecraft shop's blocks never convert to or from coins, and its catalog never buys anything farmable and always sells for at least twice what it pays, which is checked at startup. Property upgrades count at full price toward a deed's value, so a discount can't be flipped for profit.</li>
 				<li><strong>Downtime-safe schedules.</strong> Daily resets, jail sentences and the monthly lottery draw are keyed to the calendar and wall clock, so a bot that was down for days catches up correctly instead of skipping or double-running them.</li>
 				<li><strong>Quiet failures.</strong> If the bot loses its own connection, failed game-server checks are held and summarized once instead of posting a burst of false "server offline" alerts.</li>
 			</ul>
@@ -291,7 +294,9 @@
 				An optional sidecar exposes the bot's database to AI agents on my LAN over the Model Context Protocol (MCP), so I can ask an agent questions
 				like "who's been playing the most blackjack this month" without giving it write access. It shares the bot's network namespace to read live state,
 				connects to MariaDB with a SELECT-only account, redacts sensitive fields, and authenticates with a pre-shared bearer token compared in constant time.
-				Since it's LAN-only and read-only, that was a better trade-off than running a full OAuth flow.
+				Every database column is classified in an allowlist as readable, hidden, or never exposed, and a new migration with an unclassified column fails the tests.
+				There's no free-form SQL: agents get typed tools that build parameterized single-table queries with a row cap and a 5-second limit.
+				Since it's LAN-only and read-only, a token was a better trade-off than running a full OAuth flow.
 			</p>
 		</div>
 
