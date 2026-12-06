@@ -26,6 +26,8 @@ jobs:
           fetch-depth: 0  # full history so the sitemap gets real lastmod dates
       - name: Generate sitemap
         run: python3 scripts/gen_sitemap.py
+      - name: Fill navigation bar and breadcrumbs
+        run: python3 scripts/gen_nav.py
       - name: Fill recent projects on home page
         run: python3 scripts/gen_home_projects.py
       - uses: actions/configure-pages@v4

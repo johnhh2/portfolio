@@ -1,3 +1,6 @@
 # Generated at deploy time by scripts/gen_sitemap.py
 site/sitemap.xml
 research_notes
+# Case study drafts about employer work: not to be published until the
+# employer approves. Remove this line to publish them.
+site/work/

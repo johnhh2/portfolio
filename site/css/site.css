@@ -196,18 +196,77 @@ article.section-card p {
 	color: var(--fg);
 }
 
-/* ---------- sub-pages ---------- */
-a.back {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: var(--accent);
+/* ---------- site navigation (filled by scripts/gen_nav.py) ---------- */
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -4rem;
+	z-index: 10;
+	padding: 0.5rem 1rem;
+	border-radius: 0.375rem;
+	background: var(--accent);
+	color: var(--bg);
+	font-weight: 500;
 	text-decoration: none;
-	transition: opacity 0.15s ease;
-	margin-bottom: 2rem;
 }
-a.back:hover { opacity: 0.8; }
-a.back svg { width: 1.125rem; height: 1.125rem; }
+.skip-link:focus { top: 1rem; }
+header.site { border-bottom: 1px solid var(--border); }
+/* same box as <main> (max-width includes its 2rem side padding), so the bar lines up with the content */
+.site-nav {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 1rem 2rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+}
+.site-name {
+	font-family: 'Newsreader', serif;
+	font-weight: 600;
+	font-size: 1.1875rem;
+	color: var(--fg);
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+.site-name:hover { color: var(--accent); }
+.site-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+}
+.site-nav ul a {
+	display: inline-block;
+	padding: 0.25rem 0;
+	border-bottom: 2px solid transparent;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	text-decoration: none;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+.site-nav ul a:hover { color: var(--fg); }
+.site-nav ul a[aria-current] { color: var(--fg); border-bottom-color: var(--accent); }
+.site-nav ul a.site-contact { color: var(--accent); }
+.site-nav ul a.site-contact:hover { color: var(--accent-hover); }
+
+/* ---------- sub-pages ---------- */
+nav.breadcrumb { margin-bottom: 2rem; font-size: 0.875rem; }
+nav.breadcrumb ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	color: var(--muted);
+}
+nav.breadcrumb li + li::before { content: "/"; margin-right: 0.375rem; color: var(--border); }
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; text-underline-offset: 2px; }
 header.page { margin-bottom: 3rem; }
 h1.page-title {
 	font-family: 'Newsreader', serif;
@@ -527,6 +586,7 @@ p.empty { color: var(--muted); font-style: italic; }
 	padding-top: 1.5rem;
 	border-top: 1px solid var(--border);
 }
+.project-subsection h2,
 .project-subsection h3 {
 	font-family: 'Newsreader', serif;
 	font-weight: 500;
@@ -705,6 +765,7 @@ footer.site a:hover { color: var(--accent); }
 /* desktop: wider content column, recent projects as 3 side-by-side cards */
 @media (min-width: 1024px) {
 	main,
+	.site-nav,
 	footer.site .inner { max-width: 60rem; }
 	.project-list--home {
 		display: grid;
@@ -725,5 +786,7 @@ footer.site a:hover { color: var(--accent); }
 }
 @media (max-width: 640px) {
 	footer.site .inner { flex-direction: column; text-align: center; }
+	.site-nav { flex-direction: column; align-items: flex-start; }
+	.site-nav ul { gap: 0.25rem 1rem; }
 	.experience-header { flex-direction: column; gap: 0.25rem; }
 }

@@ -78,11 +78,30 @@
 </script>
 </head>
 <body>
-	<main>
-		<a class="back" href="/projects/">
-			<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-			Projects
-		</a>
+	<!-- site-nav:start -->
+	<a class="skip-link" href="#main">Skip to content</a>
+	<header class="site">
+		<nav class="site-nav" aria-label="Main">
+			<a class="site-name" href="/">John-Hugh Hedrick</a>
+			<ul>
+				<li><a href="/projects/" aria-current="true">Projects</a></li>
+				<li><a href="/experience/">Experience</a></li>
+				<li><a href="/about/">About</a></li>
+				<li><a href="/resume.pdf">Resume</a></li>
+				<li><a class="site-contact" href="mailto:johnhugh1998@gmail.com">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+	<!-- site-nav:end -->
+	<main id="main">
+		<!-- breadcrumb:start -->
+		<nav class="breadcrumb" aria-label="Breadcrumb">
+			<ol>
+				<li><a href="/projects/">Projects</a></li>
+				<li><span aria-current="page">Self-Hosted AI Discord Bot</span></li>
+			</ol>
+		</nav>
+		<!-- breadcrumb:end -->
 
 		<header class="page">
 			<h1 class="page-title">Self-Hosted AI Discord Bot</h1>
