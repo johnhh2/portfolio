@@ -81,3 +81,15 @@ im.thumbnail((1600, 1600), Image.LANCZOS)
 im.save("out.jpg", "JPEG", quality=80, optimize=True, progressive=True)
 print(im.size)  # use for the width/height attributes
 ```
+
+## Structured data (JSON-LD)
+
+- `site/index.html` holds the canonical `Person` (`@id: https://johnhugh.com/#person`)
+  and `ProfilePage`. Keep `jobTitle`, `worksFor`, `image`, `sameAs` and `knowsAbout`
+  in step with the visible page and resume when they change.
+- Every subpage has a `BreadcrumbList` matching its URL path.
+- Project write-ups also get a `TechArticle` whose `author` references
+  `{"@id": "https://johnhugh.com/#person"}`, and a new entry in the `ItemList`
+  on `site/projects/index.html` (bump `numberOfItems`).
+- After editing, check the JSON parses, and spot-check with
+  https://search.google.com/test/rich-results once it's deployed.
