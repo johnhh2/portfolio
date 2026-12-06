@@ -37,7 +37,7 @@ Each page's `<head>` must have, in this order (copy from an existing page):
    `John-Hugh Hedrick — Principal Solutions Architect`). Aim for at most ~60
    characters before the name, since Google cuts titles off around 60.
 2. `<meta name="description">`: 140–155 characters, specific (company names,
-   technologies, outcomes), and it must mention "John-Hugh Hedrick" or be clearly about him.
+   technologies, outcomes), and it must mention "John-Hugh Hedrick" or be clearly about John-Hugh.
 3. `<link rel="canonical" href="https://johnhugh.com/<path>/">`: absolute URL, trailing slash.
 4. Open Graph and Twitter tags: `og:type` (`profile` for home, `article` for a
    project write-up, otherwise `website`), `og:site_name`, `og:title` and
@@ -46,3 +46,38 @@ Each page's `<head>` must have, in this order (copy from an existing page):
 5. The shared image is `site/media/og-image.jpg` (1200×630, under ~100 KB). A page
    may use its own 1200×630 image instead (e.g. a project screenshot). If the job
    title changes, regenerate this image too.
+
+## Images: size limits
+
+The content column is at most 48rem (768px) wide; images are sized for 2× displays.
+Before committing any image, resize and recompress it to fit these limits:
+
+| Kind | Max dimensions | Format | Max file size |
+|---|---|---|---|
+| Content photo (project pages) | 1600px on the long edge | JPEG, quality ~80, progressive | 300 KB |
+| Screenshot, mostly photos/video | 1600px wide | JPEG, quality ~82 | 300 KB |
+| Screenshot, mostly text/UI | 1600px wide | PNG (optimized) | 300 KB |
+| Headshot (`media/me.jpg`) | 640×640 | JPEG | 80 KB |
+| Company/brand logo | 100×100 | JPEG or PNG (SVG preferred) | 10 KB |
+| Share image (`og:image`) | exactly 1200×630 | JPEG | 100 KB |
+
+Rules:
+- **Never commit original phone photos** (e.g. 4032×3024, 3–4 MB). Downscale first.
+- **Strip EXIF metadata** (camera model, and above all GPS location: these are photos
+  of a home). Re-saving through Pillow without passing `exif=` strips it.
+- Apply EXIF orientation before stripping (`ImageOps.exif_transpose`) so photos aren't rotated.
+- Every `<img>` needs `alt`, plus `width`/`height` attributes set to the file's real pixel
+  size (prevents layout shift; CSS `img { height: auto }` keeps it responsive).
+- Add `loading="lazy" decoding="async"` to images below the fold. Don't lazy-load the
+  home page avatar or anything in the first screen.
+- If a file's format changes (e.g. .png to .jpg), update every `src` that points to it.
+
+Resize snippet (Pillow is installed; run `pyenv global 3.10.11` first if `python` is missing):
+
+```python
+from PIL import Image, ImageOps
+im = ImageOps.exif_transpose(Image.open("in.jpg")).convert("RGB")
+im.thumbnail((1600, 1600), Image.LANCZOS)
+im.save("out.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+print(im.size)  # use for the width/height attributes
+```

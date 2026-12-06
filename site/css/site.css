@@ -9,6 +9,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* img tags carry width/height attributes (to reserve space and avoid layout
+   shift); let CSS-set widths scale the height from that aspect ratio. */
+img { max-width: 100%; height: auto; }
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
