@@ -28,3 +28,21 @@ Plain static HTML/CSS in `site/`, no build step. Deployed to GitHub Pages by
   `<link rel="canonical" href="https://johnhugh.com/new/path/">` and `noindex`.
   Update any internal links and JSON-LD URLs pointing at the old path.
 - `site/robots.txt` allows everything and points to the sitemap; it rarely needs changes.
+
+## SEO checklist for every page
+
+Each page's `<head>` must have, in this order (copy from an existing page):
+
+1. `<title>`: `<Page topic> — John-Hugh Hedrick` (the home page is
+   `John-Hugh Hedrick — Principal Solutions Architect`). Aim for at most ~60
+   characters before the name, since Google cuts titles off around 60.
+2. `<meta name="description">`: 140–155 characters, specific (company names,
+   technologies, outcomes), and it must mention "John-Hugh Hedrick" or be clearly about him.
+3. `<link rel="canonical" href="https://johnhugh.com/<path>/">`: absolute URL, trailing slash.
+4. Open Graph and Twitter tags: `og:type` (`profile` for home, `article` for a
+   project write-up, otherwise `website`), `og:site_name`, `og:title` and
+   `og:description` (same text as title/description), `og:url` (same as canonical),
+   `og:image` + width/height/alt, `twitter:card` = `summary_large_image`.
+5. The shared image is `site/media/og-image.jpg` (1200×630, under ~100 KB). A page
+   may use its own 1200×630 image instead (e.g. a project screenshot). If the job
+   title changes, regenerate this image too.
