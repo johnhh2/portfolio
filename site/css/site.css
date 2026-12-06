@@ -437,6 +437,23 @@ p.empty { color: var(--muted); font-style: italic; }
 	color: var(--muted);
 }
 
+/* image previews in project cards (thumbnails: 480x360 JPEG in img/thumbs/) */
+.project-media {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+.project-media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 0.5rem;
+	border: 1px solid var(--border);
+	background: var(--bg);
+}
+
 /* recent roles on the home page: compact rows, not cards */
 .role-list {
 	list-style: none;

@@ -69,6 +69,7 @@ Before committing any image, resize and recompress it to fit these limits:
 | Content photo (project pages) | 1600px on the long edge | JPEG, quality ~80, progressive | 300 KB |
 | Screenshot, mostly photos/video | 1600px wide | JPEG, quality ~82 | 300 KB |
 | Screenshot, mostly text/UI | 1600px wide | PNG (optimized) | 300 KB |
+| Card preview thumbnail (`img/thumbs/`) | exactly 480×360 (4:3 crop, `ImageOps.fit`) | JPEG, quality ~80 | 40 KB |
 | Headshot (`media/me.jpg`) | 640×640 | JPEG | 80 KB |
 | Company/brand logo | 100×100 | JPEG or PNG (SVG preferred) | 10 KB |
 | Share image (`og:image`) | exactly 1200×630 | JPEG | 100 KB |
