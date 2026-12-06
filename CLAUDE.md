@@ -93,3 +93,22 @@ print(im.size)  # use for the width/height attributes
   on `site/projects/index.html` (bump `numberOfItems`).
 - After editing, check the JSON parses, and spot-check with
   https://search.google.com/test/rich-results once it's deployed.
+
+## Resume PDF
+
+`site/resume.pdf` is exported from Google Docs, which sets the PDF Title to the
+doc's filename (e.g. "Solutions Architect Resume 2026 4.docx"). That title shows
+in Google results and browser tabs. **Every time the resume is replaced**, reset
+its metadata (content is untouched):
+
+```bash
+uv run -q --with pypdf python -I - site/resume.pdf <<'PY'
+import sys
+from pypdf import PdfReader, PdfWriter
+p = sys.argv[1]; w = PdfWriter(clone_from=PdfReader(p))
+w.add_metadata({"/Title": "John-Hugh Hedrick — Resume", "/Author": "John-Hugh Hedrick",
+    "/Subject": "Resume of John-Hugh Hedrick, Principal Solutions Architect"})
+w.viewer_preferences.display_doctitle = True
+w.write(p)
+PY
+```
