@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-Hosted Home Security with Frigate, Coral TPU &amp; Pi-hole — John-Hugh Hedrick</title>
-<meta name="description" content="How I built a self-hosted home security stack: Pi Zero cameras, Frigate NVR with Coral TPU person detection, Synology NAS, Pi-hole, DDNS, and a honeypot.">
+<meta name="description" content="How I built a self-hosted home security stack: Pi Zero cameras, Frigate with Coral TPU person detection, Synology NAS, Pi-hole, Tailscale, and a honeypot.">
 <link rel="canonical" href="https://johnhugh.com/projects/home-security/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="John-Hugh Hedrick">
 <meta property="og:title" content="Self-Hosted Home Security with Frigate, Coral TPU &amp; Pi-hole — John-Hugh Hedrick">
-<meta property="og:description" content="How I built a self-hosted home security stack: Pi Zero cameras, Frigate NVR with Coral TPU person detection, Synology NAS, Pi-hole, DDNS, and a honeypot.">
+<meta property="og:description" content="How I built a self-hosted home security stack: Pi Zero cameras, Frigate with Coral TPU person detection, Synology NAS, Pi-hole, Tailscale, and a honeypot.">
 <meta property="og:url" content="https://johnhugh.com/projects/home-security/">
 <meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -52,7 +52,7 @@
     {
       "@type": "TechArticle",
       "headline": "Home Security System",
-      "description": "Self-hosted, privacy-first home security stack: Raspberry Pi Zero 2 W cameras, Frigate NVR with Coral TPU person detection, Synology NAS, Pi-hole, DDNS remote access, and honeypot monitoring.",
+      "description": "Self-hosted, privacy-first home security stack: Raspberry Pi Zero 2 W cameras, Frigate NVR with Coral TPU person detection, Synology NAS, Pi-hole, Tailscale remote access, a Zigbee door alarm, and honeypot monitoring.",
       "url": "https://johnhugh.com/projects/home-security/",
       "mainEntityOfPage": "https://johnhugh.com/projects/home-security/",
       "datePublished": "2026-04-27",
@@ -67,7 +67,7 @@
         "name": "John-Hugh Hedrick",
         "url": "https://johnhugh.com/"
       },
-      "keywords": "Raspberry Pi, NAS, Pi-hole, Coral TPU, Frigate, DDNS, Nginx, Linux, Docker, Home Assistant"
+      "keywords": "Raspberry Pi, NAS, Pi-hole, Coral TPU, Frigate, Tailscale, Zigbee2MQTT, Linux, Docker, Home Assistant"
     }
   ]
 }
@@ -96,13 +96,136 @@
 				<span class="tech-tag">Pi-hole</span>
 				<span class="tech-tag">Coral TPU</span>
 				<span class="tech-tag">Frigate</span>
-				<span class="tech-tag">DDNS</span>
-				<span class="tech-tag">Nginx</span>
+				<span class="tech-tag">Tailscale</span>
+				<span class="tech-tag">Zigbee2MQTT</span>
 				<span class="tech-tag">Linux</span>
 				<span class="tech-tag">Docker</span>
 				<span class="tech-tag">Home Assistant</span>
 			</div>
 		</header>
+
+		<!-- Architecture -->
+		<div class="project-subsection">
+			<h3>Architecture</h3>
+			<p>
+				The NAS is the hub. It records every camera continuously, runs Frigate for person detection, and hosts the
+				MQTT broker, Node-RED, and Home Assistant in Docker. Node-RED routes detection events and intrusion alerts
+				to where they need to go: a mark on the recording timeline, and Home Assistant for notifications, the chime, and the sirens.
+			</p>
+			<figure class="diagram">
+				<svg viewBox="0 0 760 540" role="img" aria-labelledby="sec-title sec-desc" xmlns="http://www.w3.org/2000/svg">
+					<title id="sec-title">Home security architecture</title>
+					<desc id="sec-desc">Five Raspberry Pi Zero 2 W cameras and a dual-lens camera stream to the Synology NAS, where Surveillance Station records continuously and uploads motion events to Synology C2, and Frigate with a Coral TPU detects people. Frigate events and alerts from a Raspberry Pi 4 honeypot and IDS go to the Mosquitto MQTT broker, then to Node-RED, which marks detections on the Surveillance Station timeline and passes them to Home Assistant. Door sensors report to Home Assistant, which sends phone notifications and triggers the network chime. Inovelli smart dimmers, whose button disarms the alarm, and the Zigbee sirens connect through Zigbee2MQTT on the OptiPlex, which talks to Home Assistant over MQTT. Remote access goes through Tailscale, with no ports open to the internet.</desc>
+					<defs>
+						<marker id="sarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+							<path d="M0 0L10 5L0 10z" fill="#8b949e"/>
+						</marker>
+						<style>
+							.grp { fill: none; stroke: #30363d; stroke-width: 1.25; }
+							.box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+							.box.key { stroke: #F1502F; }
+							.lbl { fill: #8b949e; font: 600 10.5px 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 0.08em; }
+							.t { fill: #e6edf3; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; }
+							.s { fill: #8b949e; font: 11px 'IBM Plex Sans', system-ui, sans-serif; }
+							.e { stroke: #8b949e; stroke-width: 1.5; fill: none; }
+						</style>
+					</defs>
+
+					<!-- Devices -->
+					<text class="lbl" x="10" y="30">DEVICES</text>
+					<rect class="box" x="10" y="40" width="150" height="50" rx="6"/>
+					<text class="t" x="85" y="61" text-anchor="middle">5× Pi Zero 2 W</text>
+					<text class="s" x="85" y="78" text-anchor="middle">camera modules</text>
+					<rect class="box" x="10" y="110" width="150" height="44" rx="6"/>
+					<text class="t" x="85" y="137" text-anchor="middle">Dual-lens camera</text>
+					<rect class="box" x="10" y="250" width="150" height="50" rx="6"/>
+					<text class="t" x="85" y="271" text-anchor="middle">Raspberry Pi 4</text>
+					<text class="s" x="85" y="288" text-anchor="middle">honeypot + IDS</text>
+					<rect class="box" x="10" y="340" width="150" height="50" rx="6"/>
+					<text class="t" x="85" y="361" text-anchor="middle">Door sensors</text>
+					<text class="s" x="85" y="378" text-anchor="middle">front + back</text>
+					<rect class="box" x="10" y="468" width="150" height="50" rx="6"/>
+					<text class="t" x="85" y="489" text-anchor="middle">Inovelli dimmers</text>
+					<text class="s" x="85" y="506" text-anchor="middle">disarm button · status LED</text>
+
+					<!-- NAS -->
+					<rect class="grp" x="190" y="10" width="360" height="400" rx="10"/>
+					<text class="lbl" x="202" y="30">SYNOLOGY NAS · DOCKER</text>
+					<rect class="box" x="210" y="40" width="150" height="50" rx="6"/>
+					<text class="t" x="285" y="61" text-anchor="middle">Surveillance Station</text>
+					<text class="s" x="285" y="78" text-anchor="middle">continuous recording</text>
+					<rect class="box key" x="210" y="140" width="150" height="50" rx="6"/>
+					<text class="t" x="285" y="161" text-anchor="middle">Frigate + Coral TPU</text>
+					<text class="s" x="285" y="178" text-anchor="middle">person detection</text>
+					<rect class="box" x="380" y="140" width="150" height="50" rx="6"/>
+					<text class="t" x="455" y="161" text-anchor="middle">Tailscale</text>
+					<text class="s" x="455" y="178" text-anchor="middle">WireGuard · no open ports</text>
+					<rect class="box" x="210" y="250" width="150" height="50" rx="6"/>
+					<text class="t" x="285" y="271" text-anchor="middle">Mosquitto</text>
+					<text class="s" x="285" y="288" text-anchor="middle">MQTT broker</text>
+					<rect class="box key" x="380" y="250" width="150" height="50" rx="6"/>
+					<text class="t" x="455" y="271" text-anchor="middle">Node-RED</text>
+					<text class="s" x="455" y="288" text-anchor="middle">event routing</text>
+					<rect class="box" x="380" y="340" width="150" height="50" rx="6"/>
+					<text class="t" x="455" y="361" text-anchor="middle">Home Assistant</text>
+					<text class="s" x="455" y="378" text-anchor="middle">alarm · alerts · automations</text>
+
+					<!-- OptiPlex -->
+					<rect class="grp" x="370" y="436" width="180" height="94" rx="10"/>
+					<text class="lbl" x="382" y="455">OPTIPLEX</text>
+					<rect class="box" x="380" y="468" width="150" height="50" rx="6"/>
+					<text class="t" x="455" y="489" text-anchor="middle">Zigbee2MQTT</text>
+					<text class="s" x="455" y="506" text-anchor="middle">Zigbee coordinator</text>
+
+					<!-- Outside -->
+					<rect class="box" x="590" y="40" width="160" height="50" rx="6"/>
+					<text class="t" x="670" y="61" text-anchor="middle">Synology C2</text>
+					<text class="s" x="670" y="78" text-anchor="middle">offsite motion events</text>
+					<rect class="box" x="590" y="140" width="160" height="50" rx="6"/>
+					<text class="t" x="670" y="161" text-anchor="middle">Remote access</text>
+					<text class="s" x="670" y="178" text-anchor="middle">phone · laptop on tailnet</text>
+					<rect class="box" x="590" y="300" width="160" height="50" rx="6"/>
+					<text class="t" x="670" y="321" text-anchor="middle">Phone</text>
+					<text class="s" x="670" y="338" text-anchor="middle">push notifications</text>
+					<rect class="box" x="590" y="380" width="160" height="50" rx="6"/>
+					<text class="t" x="670" y="401" text-anchor="middle">Network chime</text>
+					<text class="s" x="670" y="418" text-anchor="middle">doorbell + detections</text>
+					<rect class="box" x="590" y="468" width="160" height="50" rx="6"/>
+					<text class="t" x="670" y="489" text-anchor="middle">Zigbee sirens</text>
+					<text class="s" x="670" y="506" text-anchor="middle">sound when armed</text>
+
+					<!-- Video -->
+					<path class="e" d="M160 65H208" marker-end="url(#sarr)"/>
+					<path class="e" d="M175 65V165H208" marker-end="url(#sarr)"/>
+					<path class="e" d="M160 132H175"/>
+					<text class="s" x="184" y="58" text-anchor="middle">RTSP</text>
+					<path class="e" d="M360 65H588" marker-end="url(#sarr)"/>
+
+					<!-- Events -->
+					<path class="e" d="M285 190V248" marker-end="url(#sarr)"/>
+					<text class="s" x="292" y="223">detections</text>
+					<path class="e" d="M160 275H208" marker-end="url(#sarr)"/>
+					<text class="s" x="184" y="268" text-anchor="middle">alerts</text>
+					<path class="e" d="M360 285H378" marker-end="url(#sarr)"/>
+					<path class="e" d="M380 262H370V115H300V92" marker-end="url(#sarr)"/>
+					<text class="s" x="306" y="110">timeline marks</text>
+					<path class="e" d="M455 300V338" marker-end="url(#sarr)"/>
+					<path class="e" d="M160 365H378" marker-end="url(#sarr)"/>
+
+					<!-- Zigbee -->
+					<path class="e" d="M160 493H378" marker-end="url(#sarr)"/>
+					<path class="e" d="M455 392V466" marker-start="url(#sarr)" marker-end="url(#sarr)"/>
+					<text class="s" x="462" y="428">MQTT</text>
+					<path class="e" d="M530 493H588" marker-end="url(#sarr)"/>
+
+					<!-- Outputs -->
+					<path class="e" d="M530 365H565V325H588" marker-end="url(#sarr)"/>
+					<path class="e" d="M565 365V405H588" marker-end="url(#sarr)"/>
+					<path class="e" d="M588 165H532" marker-end="url(#sarr)"/>
+				</svg>
+				<figcaption>Pi-hole runs separately on its own Pi Zero 2 W as the network's DNS server. Zigbee2MQTT and Home Assistant talk through the Mosquitto broker; that link is drawn directly to keep the diagram readable.</figcaption>
+			</figure>
+		</div>
 
 		<!-- Camera System -->
 		<div class="project-subsection">
@@ -141,11 +264,12 @@
 		<div class="project-subsection">
 			<h3>Door Alarm</h3>
 			<p>
-				Tapo contact sensors on the front and back doors feed a door alarm built in Home Assistant. A button on the
-				bedroom's Inovelli smart switch arms and disarms it, and the switch's LED bar blinks back to confirm the new state.
-				While armed, opening a door sounds a Zigbee siren, which I can silence from the switch, my phone, or by
-				<a href="/projects/voice-assistant/">voice</a>. Even when it's disarmed, I get a phone notification if a door is
-				left open, the switch's LED lights up until it's closed, and the sensors warn me before their batteries run out.
+				Tapo contact sensors on the front and back doors feed a door alarm built in Home Assistant. The Inovelli smart
+				dimmers double as the alarm's keypad: pressing a dimmer's button disarms the system, and its LED bar blinks back to confirm.
+				While armed, opening a door sounds the Zigbee sirens, which I can also silence from my phone or by
+				<a href="/projects/voice-assistant/">voice</a>. The dimmers and sirens connect through Zigbee2MQTT, so the alarm
+				doesn't depend on any vendor's cloud. Even when it's disarmed, I get a phone notification if a door is left open,
+				a dimmer's LED lights up until it's closed, and the sensors warn me before their batteries run out.
 			</p>
 		</div>
 
@@ -165,11 +289,12 @@
 
 		<!-- Remote Access -->
 		<div class="project-subsection">
-			<h3>Remote Access via DDNS &amp; Reverse Proxy</h3>
+			<h3>Remote Access via Tailscale</h3>
 			<p>
-				Using a DDNS server, reverse proxy https, and authenticated logins; the NAS exposes the camera dashboard
-				and home automation interface publicly, securely exposing them over the internet without
-				opening raw ports to internal services.
+				The camera dashboards and Home Assistant are reachable from my phone and laptop over Tailscale, a private
+				WireGuard network. The router has no port forwards, so nothing is exposed to the internet and there's no login
+				page for anyone to probe: a device has to be signed in to my tailnet before it can reach anything at all.
+				Tailscale's coordination service only exchanges keys; the traffic itself goes directly between my devices, encrypted end to end.
 			</p>
 		</div>
 

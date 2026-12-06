@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two-Host Docker Homelab: Synology NAS &amp; OptiPlex — John-Hugh Hedrick</title>
-<meta name="description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, game servers, and network monitoring.">
+<meta name="description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, isolated game servers, and network monitoring.">
 <link rel="canonical" href="https://johnhugh.com/projects/homelab/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="John-Hugh Hedrick">
 <meta property="og:title" content="Two-Host Docker Homelab: Synology NAS &amp; OptiPlex — John-Hugh Hedrick">
-<meta property="og:description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, game servers, and network monitoring.">
+<meta property="og:description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, isolated game servers, and network monitoring.">
 <meta property="og:url" content="https://johnhugh.com/projects/homelab/">
 <meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -52,7 +52,7 @@
     {
       "@type": "TechArticle",
       "headline": "Homelab Infrastructure",
-      "description": "A two-host Docker homelab on a Synology NAS and a Dell OptiPlex: Portainer, a Docker socket proxy, self-hosted Gitea CI, game and media servers, and Home Assistant network monitoring.",
+      "description": "A two-host Docker homelab on a Synology NAS and a Dell OptiPlex: Portainer, a Docker socket proxy, self-hosted Gitea CI, firewalled game servers on isolated subnets, and Home Assistant network monitoring.",
       "url": "https://johnhugh.com/projects/homelab/",
       "mainEntityOfPage": "https://johnhugh.com/projects/homelab/",
       "datePublished": "2026-08-16",
@@ -67,7 +67,7 @@
         "name": "John-Hugh Hedrick",
         "url": "https://johnhugh.com/"
       },
-      "keywords": "homelab, Docker, Docker Compose, Portainer, Synology NAS, Dell OptiPlex, Gitea, CI/CD, Home Assistant, game servers, network monitoring"
+      "keywords": "homelab, Docker, Docker Compose, Portainer, Synology NAS, Dell OptiPlex, Gitea, CI/CD, Home Assistant, game servers, network isolation, firewall, DDNS, network monitoring"
     }
   ]
 }
@@ -95,6 +95,7 @@
 				<span class="tech-tag">Synology NAS</span>
 				<span class="tech-tag">Dell OptiPlex</span>
 				<span class="tech-tag">Gitea</span>
+				<span class="tech-tag">Firewall</span>
 				<span class="tech-tag">Home Assistant</span>
 				<span class="tech-tag">Linux</span>
 			</div>
@@ -148,11 +149,22 @@
 
 		<!-- Game & media servers -->
 		<div class="project-subsection">
-			<h3>Game &amp; Media Servers</h3>
+			<h3>Game Servers, Isolated from the Network</h3>
 			<p>
 				The OptiPlex hosts dedicated servers for my friends and me: Minecraft Bedrock, Vintage Story, and V Rising.
-				Home Assistant tracks each server's version and player count, and the Discord bot posts when a server goes up
-				or down, updates, or gains players. The OptiPlex also runs a media server stack for streaming my own library around the house.
+				They're the only services in the homelab open to the internet. Each game port is forwarded, and a DDNS hostname
+				follows my home IP when it changes, so friends never need a new address. Everything else, including the
+				<a href="/projects/home-security/">security system</a>, is reachable only over Tailscale.
+			</p>
+			<p>
+				A public game server is the most likely thing in the house to get compromised, so they're walled off. Each server's
+				container runs on its own Docker subnet, and firewall rules block traffic from those subnets to the local network.
+				Someone who took over a game server couldn't reach the NAS, the cameras, or any other device on the LAN.
+			</p>
+			<p>
+				Home Assistant tracks each server's version and player count, and the <a href="/projects/discord-ollama-bot/">Discord bot</a>
+				posts when a server goes up or down, updates, or gains players. The OptiPlex also runs a media server stack for
+				streaming my own library around the house.
 			</p>
 		</div>
 
@@ -160,8 +172,7 @@
 		<div class="project-subsection">
 			<h3>Network Monitoring</h3>
 			<p>
-				Home Assistant records the router's view of the network: WAN IP changes (which matter for the DDNS setup that
-				provides remote access), average and peak bandwidth, signal strength for each device on the 2.4 GHz band, latency,
+				Home Assistant records the router's view of the network: WAN IP changes (which the game servers' DDNS hostname has to keep up with), average and peak bandwidth, signal strength for each device on the 2.4 GHz band, latency,
 				and packet loss. The history makes intermittent problems easy to pin down. A device with a weak signal or a bad hour
 				of packet loss shows up on the chart instead of as a vague "the Wi-Fi was slow."
 			</p>

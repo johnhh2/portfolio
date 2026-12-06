@@ -133,7 +133,7 @@
 			<p>
 				Zigbee2MQTT runs on the OptiPlex and publishes every Zigbee device to the Mosquitto broker, where Home Assistant
 				picks them up; a Matter server on the NAS handles Matter devices. Together they cover lamps and light switches in the
-				bedroom and living room, a back-door switch, and the siren for the door alarm. Running Zigbee2MQTT separately from
+				bedroom and living room, a back-door switch, and the sirens for the door alarm. Running Zigbee2MQTT separately from
 				Home Assistant means devices keep their pairing and state across Home Assistant updates and restarts, and its dashboard
 				shows which devices have firmware updates waiting.
 			</p>
@@ -144,7 +144,7 @@
 			<h3>Automations</h3>
 			<ul>
 				<li><strong>Lighting schedules</strong> turn lights on at 8 AM and 11 AM and off at night.</li>
-				<li><strong>Status LEDs.</strong> The bedroom's Inovelli smart switch has an LED bar that shows the alarm state and lights up when a door is left open, so I can see the house's status at a glance from bed.</li>
+				<li><strong>Status LEDs.</strong> The Inovelli smart dimmers have LED bars that show the alarm state and light up when a door is left open, so I can see the house's status at a glance. Their button also disarms the alarm.</li>
 				<li><strong>Doorbell chime</strong> and an error notification when the robot vacuum gets stuck.</li>
 				<li><strong>Node-RED</strong> runs alongside Home Assistant on the NAS for flows that are easier to build visually.</li>
 			</ul>
