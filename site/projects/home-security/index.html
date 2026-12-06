@@ -15,6 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="John-Hugh Hedrick, Principal Solutions Architect">
+<meta property="article:published_time" content="2026-04-27">
+<meta property="article:modified_time" content="2026-12-05">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,17 +44,19 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Home Security & Automation System",
+          "name": "Home Security System",
           "item": "https://johnhugh.com/projects/home-security/"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Home Security & Automation System",
+      "headline": "Home Security System",
       "description": "Self-hosted, privacy-first home security stack: Raspberry Pi Zero 2 W cameras, Frigate NVR with Coral TPU person detection, Synology NAS, Pi-hole, DDNS remote access, and honeypot monitoring.",
       "url": "https://johnhugh.com/projects/home-security/",
       "mainEntityOfPage": "https://johnhugh.com/projects/home-security/",
+      "datePublished": "2026-04-27",
+      "dateModified": "2026-12-05",
       "image": [
         "https://johnhugh.com/projects/home-security/img/nas.jpg",
         "https://johnhugh.com/projects/home-security/img/frigate-dashboard.jpg"
@@ -77,12 +81,14 @@
 		</a>
 
 		<header class="page">
-			<h1 class="page-title">Home Security &amp; Automation System</h1>
+			<h1 class="page-title">Home Security System</h1>
+			<p class="meta project-dates">Written <time datetime="2026-04-27">Apr 27, 2026</time> · Last updated <time datetime="2026-12-05">Dec 5, 2026</time></p>
 			<p class="project-summary">
 				A self-hosted, privacy-first security stack built on consumer hardware.
 				Cloud used only for offsite backup. Covers surveillance, AI-powered
-				person detection, redundant storage, network-wide threat blocking, secure remote
-				access, and active threat monitoring.
+				person detection, a door alarm, redundant storage, network-wide threat blocking, secure remote
+				access, and active threat monitoring. It runs on my <a href="/projects/homelab/">homelab</a>
+				and shares Home Assistant with my <a href="/projects/voice-assistant/">voice assistant and smart home</a>.
 			</p>
 			<div class="project-tech" style="margin-top:1rem;">
 				<span class="tech-tag">Raspberry Pi</span>
@@ -94,6 +100,7 @@
 				<span class="tech-tag">Nginx</span>
 				<span class="tech-tag">Linux</span>
 				<span class="tech-tag">Docker</span>
+				<span class="tech-tag">Home Assistant</span>
 			</div>
 		</header>
 
@@ -101,9 +108,10 @@
 		<div class="project-subsection">
 			<h3>Camera System &amp; NAS Storage</h3>
 			<p>
-				Four Raspberry Pi Zero 2 W units, each fitted with a camera module and weatherproof
-				enclosure, stream continuous footage to a NAS with a RAM upgrade for improved
-				throughput. Motion events are immediately uploaded onto an offsite backup for redundancy.
+				Five Raspberry Pi Zero 2 W units, each fitted with a camera module and weatherproof
+				enclosure, plus an off-the-shelf dual-lens camera, stream continuous footage to a NAS with a RAM upgrade for improved
+				throughput. Home Assistant tracks each camera's connection and alerts me when one drops offline.
+				Motion events are immediately uploaded onto an offsite backup for redundancy.
 				For offsite camera storage backup I went with Synology C2 Storage because it had plans specifically for unlimited camera motion events which were quite affordable (under $50 a year).
 			</p>
 			<div class="photo-grid photo-grid--2">
@@ -118,12 +126,27 @@
 			<p>
 				A Google Coral USB TPU accelerates on-device inference for real-time person detection
 				via Frigate NVR, keeping all video processing local with zero cloud dependency.
-				Events are relayed to the Surveillance and home automation software to mark person detections on the timeline, trigger a local network chime, and send mobile notifcations.
+				Events are relayed to the Surveillance and home automation software to mark person detections on the timeline, trigger a local network chime, and send mobile notifications.
+				Frigate, Home Assistant, and the MQTT broker all run as Docker containers on the NAS, managed through Portainer.
+				Containers that need to see or manage other containers go through a socket proxy that grants only the Docker API access they need,
+				instead of mounting the raw Docker socket.
 			</p>
 			<div class="photo-grid photo-grid--2">
 				<img class="project-photo" src="img/tpu.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Google Coral USB TPU accelerator">
 				<img class="project-photo" src="img/frigate-dashboard.jpg" width="1600" height="732" loading="lazy" decoding="async" alt="Frigate NVR dashboard showing live camera feeds">
 			</div>
+		</div>
+
+		<!-- Door alarm -->
+		<div class="project-subsection">
+			<h3>Door Alarm</h3>
+			<p>
+				Tapo contact sensors on the front and back doors feed a door alarm built in Home Assistant. A button on the
+				bedroom's Inovelli smart switch arms and disarms it, and the switch's LED bar blinks back to confirm the new state.
+				While armed, opening a door sounds a Zigbee siren, which I can silence from the switch, my phone, or by
+				<a href="/projects/voice-assistant/">voice</a>. Even when it's disarmed, I get a phone notification if a door is
+				left open, the switch's LED lights up until it's closed, and the sensors warn me before their batteries run out.
+			</p>
 		</div>
 
 		<!-- Pi-hole -->
@@ -133,7 +156,7 @@
 				Pi-hole runs as the local DNS server for the entire network, blocking ads, trackers,
 				and known malicious domains at the DNS layer before any device makes a connection.
 				Paired with curated blocklists and a custom allowlist, it covers every device on the
-				LAN without per-device configuration. Hosted on a rasperry pi zero 2 W with a Ethernet HAT for minimal DNS delay.
+				LAN without per-device configuration. Hosted on a Raspberry Pi Zero 2 W with an Ethernet HAT for minimal DNS delay.
 			</p>
 			<div class="photo-grid photo-grid--1">
 				<img class="project-photo" src="img/pihole-dashboard.png" width="1264" height="905" loading="lazy" decoding="async" alt="Pi-hole dashboard showing 167,843 total queries with 5% blocked">
@@ -158,8 +181,23 @@
 				access attempts and a passive packet monitoring daemon that taps all wired network equipment through port mirroring,
 				surfacing anomalous traffic patterns and lateral movement attempts before they reach
 				production devices. Pairs with Pi-hole DNS logs for a unified threat picture.
-				Alerts are sent via a local MQTT server and logged in Home Assistant where an automation sends it as a mobile notifications to my phone.
+				Alerts are sent via a local MQTT server and logged in Home Assistant where an automation sends them as mobile notifications to my phone.
 			</p>
+		</div>
+
+		<!-- Health monitoring -->
+		<div class="project-subsection">
+			<h3>Health Monitoring &amp; Alerts</h3>
+			<p>
+				A security system is only useful if it's running, so Home Assistant watches the system itself.
+				It alerts me if the IDS server, the Pi-hole server, the NAS, or any camera goes offline, if NAS CPU stays above 98%,
+				or if the storage volume passes 80% full. It also runs a scheduled check of the NAS's security status.
+				A dashboard tracks camera and server uptime, NAS drive and volume health, CPU, memory, and temperature,
+				and per-container resource usage over time.
+			</p>
+			<div class="photo-grid photo-grid--1">
+				<img class="project-photo project-photo--natural" src="img/ha-uptime.png" width="515" height="439" loading="lazy" decoding="async" alt="Home Assistant timeline of connection status for six cameras, the Pi-hole server and the IDS server over two days">
+			</div>
 		</div>
 
 		<!-- Configuration and log backups -->

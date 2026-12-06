@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Host Docker Homelab: Synology NAS &amp; OptiPlex — John-Hugh Hedrick</title>
+<meta name="description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, game servers, and network monitoring.">
+<link rel="canonical" href="https://johnhugh.com/projects/homelab/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John-Hugh Hedrick">
+<meta property="og:title" content="Two-Host Docker Homelab: Synology NAS &amp; OptiPlex — John-Hugh Hedrick">
+<meta property="og:description" content="How I run a two-host homelab: 20+ Docker services on a Synology NAS and Dell OptiPlex, Portainer, Gitea CI, game servers, and network monitoring.">
+<meta property="og:url" content="https://johnhugh.com/projects/homelab/">
+<meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John-Hugh Hedrick, Principal Solutions Architect">
+<meta property="article:published_time" content="2026-08-16">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1117">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://johnhugh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://johnhugh.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Homelab Infrastructure",
+          "item": "https://johnhugh.com/projects/homelab/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Homelab Infrastructure",
+      "description": "A two-host Docker homelab on a Synology NAS and a Dell OptiPlex: Portainer, a Docker socket proxy, self-hosted Gitea CI, game and media servers, and Home Assistant network monitoring.",
+      "url": "https://johnhugh.com/projects/homelab/",
+      "mainEntityOfPage": "https://johnhugh.com/projects/homelab/",
+      "datePublished": "2026-08-16",
+      "dateModified": "2026-12-02",
+      "image": [
+        "https://johnhugh.com/projects/homelab/img/nas-containers.png",
+        "https://johnhugh.com/projects/homelab/img/wan-bandwidth.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://johnhugh.com/#person",
+        "name": "John-Hugh Hedrick",
+        "url": "https://johnhugh.com/"
+      },
+      "keywords": "homelab, Docker, Docker Compose, Portainer, Synology NAS, Dell OptiPlex, Gitea, CI/CD, Home Assistant, game servers, network monitoring"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+	<main>
+		<a class="back" href="/projects/">
+			<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+			Projects
+		</a>
+
+		<header class="page">
+			<h1 class="page-title">Homelab Infrastructure</h1>
+			<p class="meta project-dates">Written <time datetime="2026-08-16">Aug 16, 2026</time> · Last updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
+			<p class="project-summary">
+				The platform under my other projects: two Docker hosts running more than 20 services,
+				with workloads placed by what each machine is good at. A Synology NAS runs the always-on
+				services, and a Dell OptiPlex takes the CPU-heavy ones. Both are managed from one Portainer
+				instance and monitored from Home Assistant.
+			</p>
+			<div class="project-tech" style="margin-top:1rem;">
+				<span class="tech-tag">Docker Compose</span>
+				<span class="tech-tag">Portainer</span>
+				<span class="tech-tag">Synology NAS</span>
+				<span class="tech-tag">Dell OptiPlex</span>
+				<span class="tech-tag">Gitea</span>
+				<span class="tech-tag">Home Assistant</span>
+				<span class="tech-tag">Linux</span>
+			</div>
+		</header>
+
+		<!-- Two hosts -->
+		<div class="project-subsection">
+			<h3>Two Hosts, Split by Workload</h3>
+			<p>
+				The NAS started out as the only server, and it still runs everything that has to be up all the time:
+				Home Assistant, Frigate for the <a href="/projects/home-security/">security cameras</a>, the Mosquitto MQTT broker,
+				Node-RED, the Matter server, Music Assistant, Gitea, the Homepage dashboard, and my
+				<a href="/projects/discord-ollama-bot/">Discord bot</a>, for 13 containers in all.
+			</p>
+			<p>
+				Once game servers and speech recognition started competing with camera recording for the NAS's CPU,
+				I added a Dell OptiPlex as a second Docker host. It now runs the game servers, media servers,
+				Whisper and Piper for the <a href="/projects/voice-assistant/">voice assistant</a>, and Zigbee2MQTT.
+				Each service is its own Compose stack, which made moving them simple: the Minecraft server
+				moved from the NAS to the OptiPlex in July 2026.
+			</p>
+			<div class="photo-grid photo-grid--1">
+				<img class="project-photo project-photo--natural" src="img/nas-containers.png" width="509" height="518" loading="lazy" decoding="async" alt="Home Assistant panel showing all 13 Docker containers on the NAS running over the past day">
+			</div>
+		</div>
+
+		<!-- Container management -->
+		<div class="project-subsection">
+			<h3>Container Management</h3>
+			<p>
+				Portainer manages the Compose stacks on both hosts, and some services deploy themselves: the Discord bot's
+				stack follows a release branch, so tagging a release on GitHub rolls it out with no inbound ports opened.
+				Containers that need to see or control other containers go through a Docker socket proxy on each host. The proxy grants only the API calls each one needs, so no container gets the
+				raw Docker socket, which would amount to root on the host.
+			</p>
+			<p>
+				Home Assistant tracks every container's state, memory and CPU on both hosts and can start or stop the
+				OptiPlex's containers from a dashboard switch.
+			</p>
+		</div>
+
+		<!-- Gitea -->
+		<div class="project-subsection">
+			<h3>Self-Hosted Git &amp; CI</h3>
+			<p>
+				Gitea hosts my private repositories on the NAS, and a Gitea Actions runner executes CI jobs on the same hardware.
+				Private code and its build logs stay on my network, and the workflows use the same syntax as GitHub Actions,
+				so a repository can move between the two without rewriting its pipeline.
+			</p>
+		</div>
+
+		<!-- Game & media servers -->
+		<div class="project-subsection">
+			<h3>Game &amp; Media Servers</h3>
+			<p>
+				The OptiPlex hosts dedicated servers for my friends and me: Minecraft Bedrock, Vintage Story, and V Rising.
+				Home Assistant tracks each server's version and player count, and the Discord bot posts when a server goes up
+				or down, updates, or gains players. The OptiPlex also runs a media server stack for streaming my own library around the house.
+			</p>
+		</div>
+
+		<!-- Network monitoring -->
+		<div class="project-subsection">
+			<h3>Network Monitoring</h3>
+			<p>
+				Home Assistant records the router's view of the network: WAN IP changes (which matter for the DDNS setup that
+				provides remote access), average and peak bandwidth, signal strength for each device on the 2.4 GHz band, latency,
+				and packet loss. The history makes intermittent problems easy to pin down. A device with a weak signal or a bad hour
+				of packet loss shows up on the chart instead of as a vague "the Wi-Fi was slow."
+			</p>
+			<div class="photo-grid photo-grid--2">
+				<img class="project-photo project-photo--natural" src="img/wan-bandwidth.png" width="510" height="385" loading="lazy" decoding="async" alt="Charts of average and peak WAN download and upload speed over a week">
+				<img class="project-photo project-photo--natural" src="img/network-quality.png" width="512" height="412" loading="lazy" decoding="async" alt="Charts of 2.4 GHz signal strength per device and latency over two weeks">
+			</div>
+		</div>
+
+		<!-- Backups -->
+		<div class="project-subsection">
+			<h3>Backups</h3>
+			<p>
+				Home Assistant takes a backup every night, and the NAS and Docker container configurations are backed up
+				daily to a local SSD and offsite object storage. The <a href="/projects/home-security/">home security page</a>
+				covers how that's set up.
+			</p>
+		</div>
+	</main>
+
+	<footer class="site">
+		<div class="inner">
+			<p>&copy; 2026 John-Hugh Hedrick</p>
+			<nav>
+				<a href="https://github.com/johnhh2" target="_blank" rel="noopener noreferrer">GitHub</a>
+				<a href="https://www.linkedin.com/in/john-hugh-hedrick/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			</nav>
+		</div>
+	</footer>
+<script src="/js/analytics.js"></script>
+</body>
+</html>

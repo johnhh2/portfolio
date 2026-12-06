@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Voice Assistant &amp; Smart Home — John-Hugh Hedrick</title>
+<meta name="description" content="How I built a cloud-free voice assistant and smart home: Whisper and Piper speech, custom Home Assistant voice commands, Zigbee2MQTT and Matter.">
+<link rel="canonical" href="https://johnhugh.com/projects/voice-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John-Hugh Hedrick">
+<meta property="og:title" content="Local Voice Assistant &amp; Smart Home — John-Hugh Hedrick">
+<meta property="og:description" content="How I built a cloud-free voice assistant and smart home: Whisper and Piper speech, custom Home Assistant voice commands, Zigbee2MQTT and Matter.">
+<meta property="og:url" content="https://johnhugh.com/projects/voice-assistant/">
+<meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John-Hugh Hedrick, Principal Solutions Architect">
+<meta property="article:published_time" content="2026-09-20">
+<meta property="article:modified_time" content="2026-10-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1117">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://johnhugh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://johnhugh.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Local Voice Assistant & Smart Home",
+          "item": "https://johnhugh.com/projects/voice-assistant/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Local Voice Assistant & Smart Home",
+      "description": "A voice assistant and smart home that run without the cloud: Whisper speech recognition and Piper text-to-speech over Wyoming, custom Home Assistant voice commands, Zigbee2MQTT, and Matter.",
+      "url": "https://johnhugh.com/projects/voice-assistant/",
+      "mainEntityOfPage": "https://johnhugh.com/projects/voice-assistant/",
+      "datePublished": "2026-09-20",
+      "dateModified": "2026-10-31",
+      "author": {
+        "@type": "Person",
+        "@id": "https://johnhugh.com/#person",
+        "name": "John-Hugh Hedrick",
+        "url": "https://johnhugh.com/"
+      },
+      "keywords": "Home Assistant, voice assistant, Whisper, Piper, Wyoming, Zigbee2MQTT, Matter, MQTT, Node-RED, Music Assistant"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+	<main>
+		<a class="back" href="/projects/">
+			<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+			Projects
+		</a>
+
+		<header class="page">
+			<h1 class="page-title">Local Voice Assistant &amp; Smart Home</h1>
+			<p class="meta project-dates">Written <time datetime="2026-09-20">Sep 20, 2026</time> · Last updated <time datetime="2026-10-31">Oct 31, 2026</time></p>
+			<p class="project-summary">
+				A voice assistant and smart home that work without the cloud. Speech recognition, text-to-speech,
+				and device control all run on hardware in my home, so nothing I say leaves the house, and the
+				lights still respond when the internet is down. It runs on the same Home Assistant instance as my
+				<a href="/projects/home-security/">home security system</a>.
+			</p>
+			<div class="project-tech" style="margin-top:1rem;">
+				<span class="tech-tag">Home Assistant</span>
+				<span class="tech-tag">Whisper</span>
+				<span class="tech-tag">Piper</span>
+				<span class="tech-tag">Wyoming</span>
+				<span class="tech-tag">Zigbee2MQTT</span>
+				<span class="tech-tag">Matter</span>
+				<span class="tech-tag">MQTT</span>
+				<span class="tech-tag">Node-RED</span>
+			</div>
+		</header>
+
+		<!-- Speech pipeline -->
+		<div class="project-subsection">
+			<h3>Local Speech Pipeline</h3>
+			<p>
+				Whisper (speech-to-text) and Piper (text-to-speech) run in Docker on my
+				<a href="/projects/homelab/">homelab's</a> OptiPlex and talk to Home Assistant over the Wyoming protocol.
+				A Wyoming satellite provides the microphone and speaker, and Home Assistant's Assist pipeline turns
+				the transcribed text into an intent. Running the speech models on the OptiPlex instead of the NAS keeps
+				transcription quick and leaves the NAS's CPU for camera recording.
+			</p>
+			<p>
+				The same Piper server is shared with my <a href="/projects/discord-ollama-bot/">Discord bot</a>, which uses it
+				to read messages aloud in voice channels.
+			</p>
+		</div>
+
+		<!-- Voice commands -->
+		<div class="project-subsection">
+			<h3>Custom Voice Commands</h3>
+			<p>
+				On top of Home Assistant's built-in device control, I wrote voice intents for the things I actually say:
+			</p>
+			<ul>
+				<li><strong>Timers and alarms</strong>, each with its own spoken announcement when it finishes.</li>
+				<li><strong>Music control</strong>: "stop the music" and "stop all music," through Music Assistant.</li>
+				<li><strong>Stop the security alarm</strong> by voice, tied into the <a href="/projects/home-security/">door alarm</a>.</li>
+				<li><strong>A weekday weather briefing</strong>, read out in the morning.</li>
+			</ul>
+		</div>
+
+		<!-- Zigbee & Matter -->
+		<div class="project-subsection">
+			<h3>Zigbee &amp; Matter Devices</h3>
+			<p>
+				Zigbee2MQTT runs on the OptiPlex and publishes every Zigbee device to the Mosquitto broker, where Home Assistant
+				picks them up; a Matter server on the NAS handles Matter devices. Together they cover lamps and light switches in the
+				bedroom and living room, a back-door switch, and the siren for the door alarm. Running Zigbee2MQTT separately from
+				Home Assistant means devices keep their pairing and state across Home Assistant updates and restarts, and its dashboard
+				shows which devices have firmware updates waiting.
+			</p>
+		</div>
+
+		<!-- Automations -->
+		<div class="project-subsection">
+			<h3>Automations</h3>
+			<ul>
+				<li><strong>Lighting schedules</strong> turn lights on at 8 AM and 11 AM and off at night.</li>
+				<li><strong>Status LEDs.</strong> The bedroom's Inovelli smart switch has an LED bar that shows the alarm state and lights up when a door is left open, so I can see the house's status at a glance from bed.</li>
+				<li><strong>Doorbell chime</strong> and an error notification when the robot vacuum gets stuck.</li>
+				<li><strong>Node-RED</strong> runs alongside Home Assistant on the NAS for flows that are easier to build visually.</li>
+			</ul>
+		</div>
+	</main>
+
+	<footer class="site">
+		<div class="inner">
+			<p>&copy; 2026 John-Hugh Hedrick</p>
+			<nav>
+				<a href="https://github.com/johnhh2" target="_blank" rel="noopener noreferrer">GitHub</a>
+				<a href="https://www.linkedin.com/in/john-hugh-hedrick/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			</nav>
+		</div>
+	</footer>
+<script src="/js/analytics.js"></script>
+</body>
+</html>

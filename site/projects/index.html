@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — John-Hugh Hedrick</title>
-<meta name="description" content="Projects by John-Hugh Hedrick, including a self-hosted home security system with AI person detection, Raspberry Pi cameras, NAS storage, and Pi-hole.">
+<meta name="description" content="Projects by John-Hugh Hedrick: an AI Discord bot, a home security system with AI person detection, a Docker homelab, and a local voice assistant.">
 <link rel="canonical" href="https://johnhugh.com/projects/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="John-Hugh Hedrick">
 <meta property="og:title" content="Projects — John-Hugh Hedrick">
-<meta property="og:description" content="Projects by John-Hugh Hedrick, including a self-hosted home security system with AI person detection, Raspberry Pi cameras, NAS storage, and Pi-hole.">
+<meta property="og:description" content="Projects by John-Hugh Hedrick: an AI Discord bot, a home security system with AI person detection, a Docker homelab, and a local voice assistant.">
 <meta property="og:url" content="https://johnhugh.com/projects/">
 <meta property="og:image" content="https://johnhugh.com/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,14 +26,35 @@
   "@type": "ItemList",
   "name": "Projects by John-Hugh Hedrick",
   "url": "https://johnhugh.com/projects/",
-  "numberOfItems": 1,
+  "numberOfItems": 4,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Home Security & Automation System",
-      "description": "Self-hosted, privacy-first security stack — surveillance cameras, AI person detection, network-wide ad/threat blocking, remote access, and active threat monitoring. Cloud used only for offsite backup.",
+      "name": "Self-Hosted AI Discord Bot",
+      "description": "Discord bot with local LLM chat through Ollama, a casino economy, human-like chess and game-server notices. About 2,900 tests, hardened Docker image, CI with security scans.",
+      "url": "https://johnhugh.com/projects/discord-ollama-bot/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Home Security System",
+      "description": "Self-hosted, privacy-first security stack: Raspberry Pi cameras, AI person detection, a door alarm, network-wide threat blocking, remote access, and active threat monitoring.",
       "url": "https://johnhugh.com/projects/home-security/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Homelab Infrastructure",
+      "description": "Two Docker hosts, a Synology NAS and a Dell OptiPlex, running 20+ services with Portainer, a socket proxy, self-hosted Gitea CI, game servers, and network monitoring.",
+      "url": "https://johnhugh.com/projects/homelab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Local Voice Assistant & Smart Home",
+      "description": "Cloud-free voice control with Whisper and Piper over Wyoming, custom Home Assistant voice commands, and Zigbee and Matter devices.",
+      "url": "https://johnhugh.com/projects/voice-assistant/"
     }
   ]
 }
@@ -71,10 +92,26 @@
 		</header>
 
 		<div class="project-list">
+			<a class="project-card project-card--link" href="/projects/discord-ollama-bot/">
+				<div class="project-card-body">
+					<h2>Self-Hosted AI Discord Bot</h2>
+					<p>Discord bot with local LLM chat through Ollama, a casino economy, human-like chess and game-server notices. About 2,900 tests, hardened Docker image, CI with security scans.</p>
+					<div class="project-tech">
+						<span class="tech-tag">Python</span>
+						<span class="tech-tag">discord.py</span>
+						<span class="tech-tag">Ollama</span>
+						<span class="tech-tag">MariaDB</span>
+						<span class="tech-tag">Docker</span>
+						<span class="tech-tag">GitHub Actions</span>
+						<span class="tech-tag">MCP</span>
+					</div>
+				</div>
+				<svg class="project-card-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+			</a>
 			<a class="project-card project-card--link" href="/projects/home-security/">
 				<div class="project-card-body">
-					<h2>Home Security &amp; Automation System</h2>
-					<p>Self-hosted, privacy-first security stack — surveillance cameras, AI person detection, network-wide ad/threat blocking, remote access, and active threat monitoring. Cloud used only for offsite backup.</p>
+					<h2>Home Security System</h2>
+					<p>Self-hosted, privacy-first security stack: Raspberry Pi cameras, AI person detection, a door alarm, network-wide threat blocking, remote access, and active threat monitoring.</p>
 					<div class="project-tech">
 						<span class="tech-tag">Raspberry Pi</span>
 						<span class="tech-tag">NAS</span>
@@ -85,6 +122,38 @@
 						<span class="tech-tag">Nginx</span>
 						<span class="tech-tag">Linux</span>
 						<span class="tech-tag">Docker</span>
+						<span class="tech-tag">Home Assistant</span>
+					</div>
+				</div>
+				<svg class="project-card-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+			</a>
+			<a class="project-card project-card--link" href="/projects/homelab/">
+				<div class="project-card-body">
+					<h2>Homelab Infrastructure</h2>
+					<p>Two Docker hosts, a Synology NAS and a Dell OptiPlex, running 20+ services with Portainer, a socket proxy, self-hosted Gitea CI, game servers, and network monitoring.</p>
+					<div class="project-tech">
+						<span class="tech-tag">Docker Compose</span>
+						<span class="tech-tag">Portainer</span>
+						<span class="tech-tag">Synology NAS</span>
+						<span class="tech-tag">Dell OptiPlex</span>
+						<span class="tech-tag">Gitea</span>
+						<span class="tech-tag">Home Assistant</span>
+					</div>
+				</div>
+				<svg class="project-card-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+			</a>
+			<a class="project-card project-card--link" href="/projects/voice-assistant/">
+				<div class="project-card-body">
+					<h2>Local Voice Assistant &amp; Smart Home</h2>
+					<p>Cloud-free voice control with Whisper and Piper over Wyoming, custom Home Assistant voice commands, and Zigbee and Matter devices.</p>
+					<div class="project-tech">
+						<span class="tech-tag">Home Assistant</span>
+						<span class="tech-tag">Whisper</span>
+						<span class="tech-tag">Piper</span>
+						<span class="tech-tag">Wyoming</span>
+						<span class="tech-tag">Zigbee2MQTT</span>
+						<span class="tech-tag">Matter</span>
+						<span class="tech-tag">MQTT</span>
 					</div>
 				</div>
 				<svg class="project-card-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
