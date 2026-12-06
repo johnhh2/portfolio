@@ -157,7 +157,7 @@ article.section-card p {
 	margin: 0;
 }
 @media (max-width: 640px) {
-	.about-hero { grid-template-columns: 1fr; }
+	.about-hero { flex-direction: column; }
 	.about-headshot { aspect-ratio: 1 / 1; width: 10rem; }
 	.about-hobby { grid-template-columns: 1fr; }
 }
