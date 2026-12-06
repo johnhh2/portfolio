@@ -59,7 +59,7 @@ Plain static HTML/CSS in `site/`, no build step. Deployed to GitHub Pages by
 Each page's `<head>` must have, in this order (copy from an existing page):
 
 1. `<title>`: `<Page topic> — John-Hugh Hedrick` (the home page is
-   `John-Hugh Hedrick — Principal Solutions Architect`). Aim for at most ~60
+   `John-Hugh Hedrick — Principal Solutions Architect & Lead Developer`). Aim for at most ~60
    characters before the name, since Google cuts titles off around 60.
 2. `<meta name="description">`: 140–155 characters, specific (company names,
    technologies, outcomes), and it must mention "John-Hugh Hedrick" or be clearly about John-Hugh.
@@ -133,7 +133,7 @@ import sys
 from pypdf import PdfReader, PdfWriter
 p = sys.argv[1]; w = PdfWriter(clone_from=PdfReader(p))
 w.add_metadata({"/Title": "John-Hugh Hedrick — Resume", "/Author": "John-Hugh Hedrick",
-    "/Subject": "Resume of John-Hugh Hedrick, Principal Solutions Architect"})
+    "/Subject": "Resume of John-Hugh Hedrick, Principal Solutions Architect & Lead Developer"})
 w.viewer_preferences.display_doctitle = True
 w.write(p)
 PY
