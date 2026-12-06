@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-Hosted AI Discord Bot with Ollama — John-Hugh Hedrick</title>
-<meta name="description" content="How I built a self-hosted Discord bot: Ollama LLM chat, a casino economy, human-like chess, 2,900 tests, and a hardened Docker image scanned in CI.">
+<meta name="description" content="How I built a self-hosted Discord bot: local LLM chat via Ollama, a casino economy, human-like chess with cheat detection, and a hardened Docker image.">
 <link rel="canonical" href="https://johnhugh.com/projects/discord-ollama-bot/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="John-Hugh Hedrick">
 <meta property="og:title" content="Self-Hosted AI Discord Bot with Ollama — John-Hugh Hedrick">
-<meta property="og:description" content="How I built a self-hosted Discord bot: Ollama LLM chat, a casino economy, human-like chess, 2,900 tests, and a hardened Docker image scanned in CI.">
+<meta property="og:description" content="How I built a self-hosted Discord bot: local LLM chat via Ollama, a casino economy, human-like chess with cheat detection, and a hardened Docker image.">
 <meta property="og:url" content="https://johnhugh.com/projects/discord-ollama-bot/">
 <meta property="og:image" content="https://johnhugh.com/projects/discord-ollama-bot/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -115,7 +115,7 @@
 		<div class="project-subsection">
 			<h3>What It Does</h3>
 			<ul>
-				<li><strong>AI chat.</strong> Mention the bot or use <code>!ask</code> and it answers in its own thread, streaming from a model running on Ollama on my LAN. The model is given the server's command reference, so it can answer questions about the bot itself.</li>
+				<li><strong>AI chat.</strong> Mention the bot or use <code>!ask</code> and it answers in its own thread, streaming from a model running on Ollama on my LAN. The model is given the server's command reference, so it can answer questions about the bot itself. One request runs on the GPU at a time, and a per-user token bucket keeps any one person from hogging it.</li>
 				<li><strong>Economy and casino.</strong> Daily rewards, scratch-offs, slots with a progressive jackpot, blackjack, races, and a monthly lottery. Savings earn interest, property pays rent, and players can steal from each other (insurance pays some of it back).</li>
 				<li><strong>Games.</strong> Chess against friends or against a bot whose strength you pick by Elo, plus tic-tac-toe, Connect 4, hangman, and an idle RPG with its own map.</li>
 				<li><strong>Shop.</strong> Coins buy Discord effects: nicknames, roles, channel renames, or a message read aloud in a voice channel by my local text-to-speech server.</li>
@@ -239,9 +239,14 @@
 			<p>
 				Stockfish alone plays either perfectly or with obviously random blunders, which isn't fun to lose to.
 				The bot pairs it with Maia, a set of neural-network weights trained to predict the moves people make
-				at a given rating, running on the lc0 engine. Players pick an Elo, and between 1100 and 1900 they get a Maia opponent that makes human-like mistakes for that level.
+				at a given rating, running on the lc0 engine. Players pick an Elo from 100 to 3190: between 1100 and 1900 they get a Maia opponent that makes human-like mistakes for that level, below that a weakened Maia, and above 2000 Stockfish at its native strength.
 				The production host is a low-power NAS CPU without AVX, so lc0 is built from source for <code>x86-64-v2</code>,
 				and the build fails if a <code>-march=native</code> flag ever sneaks back in.
+			</p>
+			<p>
+				After every game, against a friend or the bot, full-strength Stockfish replays it and posts each player's accuracy and an estimated performance Elo.
+				The same analysis is a cheat tripwire: beating a strong bot at near-engine accuracy flags the game for an admin to review.
+				To avoid false positives, it skips memorized opening theory and ignores forced or obvious moves, where honest players also look engine-perfect.
 			</p>
 		</div>
 
@@ -256,10 +261,11 @@
 				<li><strong>One permission gate.</strong> Every command's tier and feature switch is checked in one place, and every button and dropdown forwards to the typed command, so a panel can never skip a check the command has.</li>
 				<li><strong>Forward-only migrations.</strong> The schema is 90+ numbered SQL migrations applied at boot. They're checksummed, so editing one that has already run stops the bot from starting.</li>
 				<li><strong>No currency exchange.</strong> The idle RPG's gold and the Minecraft shop's blocks never convert to coins, so neither can be farmed to inflate the main economy.</li>
+				<li><strong>Downtime-safe schedules.</strong> Daily resets, jail sentences and the monthly lottery draw are keyed to the calendar and wall clock, so a bot that was down for days catches up correctly instead of skipping or double-running them.</li>
 				<li><strong>Quiet failures.</strong> If the bot loses its own connection, failed game-server checks are held and summarized once instead of posting a burst of false "server offline" alerts.</li>
 			</ul>
 			<p>
-				About 2,900 tests run against an in-memory database and a fake Discord module, so <code>pytest</code> needs no token, database, or model.
+				The test suite runs against an in-memory database and a fake Discord module, so <code>pytest</code> needs no token, database, or model.
 				The fake database translates MariaDB SQL to SQLite and builds its schema from the real migrations, so the whole suite runs in seconds.
 			</p>
 		</div>
